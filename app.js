@@ -69,11 +69,12 @@
       const frameNum = String(index + 1).padStart(2, '0');
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'film-frame';
+      const orientClass = photo.orientation ? ` film-frame--${photo.orientation}` : '';
+      btn.className = `film-frame${orientClass}`;
       btn.setAttribute('aria-label', `Ver foto ${index + 1}: ${photo.caption || photo.label || ''}`);
 
-      const captionText = photo.caption || photo.label || `Recuerdo ${frameNum}`;
-      const dateText = photo.label || formatDateEs(photo.date);
+      const imgSrc = photo.thumb || photo.src;
+      const dateLabel = photo.label || formatDateEs(photo.date);
 
       btn.innerHTML = `
         <div class="film-frame-meta" aria-hidden="true">
@@ -81,11 +82,11 @@
           <span>35MM</span>
         </div>
         <div class="film-photo-box">
-          <img src="${photo.src}" alt="${captionText}" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async">
+          <img src="${imgSrc}" alt="${photo.caption || dateLabel || 'Fotografía'}" loading="${index < 5 ? 'eager' : 'lazy'}" decoding="async">
         </div>
         <div class="film-frame-footer">
-          <span class="film-frame-label">${captionText}</span>
-          <span class="film-frame-date">${dateText}</span>
+          <span class="film-frame-label">${dateLabel}</span>
+          <span class="film-frame-date">#${frameNum}</span>
         </div>
       `;
 
@@ -138,6 +139,17 @@
     window.addEventListener('resize', updateScrollUI, { passive: true });
   }
 
+  // Clickable progress bar to scrub quickly across all 61 photos
+  const progressBar = progressFill ? progressFill.parentElement : null;
+  if (progressBar && track) {
+    progressBar.addEventListener('click', (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.scrollTo({ left: ratio * maxScroll, behavior: 'smooth' });
+    });
+  }
+
   // Smooth desktop mouse drag-to-scroll on film roll
   let isPointerDown = false;
   let startX = 0;
@@ -169,7 +181,7 @@
     });
   }
 
-  // Lightbox viewer
+  // Lightbox viewer (loads full high-res image & preloads neighbors)
   function openLightbox(index) {
     currentLbIndex = (index + photos.length) % photos.length;
     const item = photos[currentLbIndex];
@@ -177,11 +189,19 @@
     lbImg.src = item.src;
     lbImg.alt = item.caption || item.label || 'Fotografía';
     lbTitle.textContent = item.caption || item.label || `Foto ${currentLbIndex + 1}`;
-    const metaParts = [item.label, formatDateEs(item.date)].filter(Boolean);
-    lbSub.textContent = `${currentLbIndex + 1} de ${photos.length}${metaParts.length ? ' · ' + metaParts.join(' · ') : ''}`;
+    lbSub.textContent = `Foto ${currentLbIndex + 1} de ${photos.length}`;
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    // Preload prev & next full-res images smoothly
+    [currentLbIndex - 1, currentLbIndex + 1].forEach((nIdx) => {
+      const neighbor = photos[(nIdx + photos.length) % photos.length];
+      if (neighbor && neighbor.src) {
+        const pre = new Image();
+        pre.src = neighbor.src;
+      }
+    });
   }
 
   function closeLightbox() {

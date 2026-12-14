@@ -331,10 +331,9 @@ body {
   user-select: none;
 }
 
-/* Individual 35mm Film Frame */
+/* Individual 35mm Film Frame (uniform height, natural orientation per photo) */
 .film-frame {
   flex: 0 0 auto;
-  width: clamp(210px, 60vw, 275px);
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
@@ -371,19 +370,28 @@ body {
 
 .film-photo-box {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
+  height: clamp(255px, 56vw, 330px);
+  aspect-ratio: 3 / 4;
   border-radius: 8px;
   overflow: hidden;
-  background: #EAF5FE;
-  border: 2px solid rgba(207, 234, 251, 0.22);
+  background: #0E2240;
+  border: 2px solid rgba(207, 234, 251, 0.24);
   box-shadow: inset 0 0 0 1px rgba(18, 40, 75, 0.12);
+}
+
+.film-frame--landscape .film-photo-box {
+  aspect-ratio: 4 / 3;
+}
+
+.film-frame--square .film-photo-box {
+  aspect-ratio: 1 / 1;
 }
 
 .film-photo-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   display: block;
   transition: transform 0.55s var(--ease-smooth);
   pointer-events: none;
@@ -430,10 +438,12 @@ body {
 
 .film-progress-bar {
   flex: 1;
-  height: 4px;
+  height: 8px;
   border-radius: var(--radius-pill);
   background: rgba(22, 53, 103, 0.14);
   overflow: hidden;
+  cursor: pointer;
+  position: relative;
 }
 
 .film-progress-fill {
@@ -893,9 +903,8 @@ body {
     background-size: 38px 12px;
   }
 
-  .film-frame {
-    width: 68vw;
-    max-width: 248px;
+  .film-photo-box {
+    height: clamp(235px, 64vw, 285px);
   }
 
   .meals-schedule {
