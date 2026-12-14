@@ -1,0 +1,53 @@
+{
+  "order": "oldest-to-newest",
+  "photos": [
+    {
+      "src": "fotos/placeholders/mes-01.svg",
+      "date": "2025-12-20",
+      "label": "Mes 1",
+      "caption": "Recién nacido"
+    },
+    {
+      "src": "fotos/placeholders/mes-02.svg",
+      "date": "2026-01-20",
+      "label": "Mes 2",
+      "caption": "Primeras sonrisas"
+    },
+    {
+      "src": "fotos/placeholders/mes-04.svg",
+      "date": "2026-03-20",
+      "label": "Mes 4",
+      "caption": "Descubriendo el mundo"
+    },
+    {
+      "src": "fotos/placeholders/mes-06.svg",
+      "date": "2026-05-20",
+      "label": "Mes 6",
+      "caption": "Medio añito"
+    },
+    {
+      "src": "fotos/placeholders/mes-08.svg",
+      "date": "2026-07-20",
+      "label": "Mes 8",
+      "caption": "Con mi mascota"
+    },
+    {
+      "src": "fotos/placeholders/mes-10.svg",
+      "date": "2026-09-20",
+      "label": "Mes 10",
+      "caption": "Primeros pasos"
+    },
+    {
+      "src": "fotos/placeholders/mes-11.svg",
+      "date": "2026-10-20",
+      "label": "Mes 11",
+      "caption": "Casi un año"
+    },
+    {
+      "src": "fotos/placeholders/mes-12.svg",
+      "date": "2026-12-01",
+      "label": "Mes 12",
+      "caption": "¡Mi primer año!"
+    }
+  ]
+}
